@@ -1,0 +1,483 @@
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main {
+  min-height: 100vh;
+  padding: 60px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #6C63FF 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+main.active .subtitle {
+  color: #6b7280;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  transition: background 0.3s;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6C63FF, #a78bfa);
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main.active .progress-bar {
+  background: #374151;
+}
+
+/* ===== CONTROLS ROW ===== */
+.qwerty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.qwerty form {
+  flex: 1;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border: 2px solid #6C63FF;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  background: white;
+}
+
+.input-wrap:focus-within {
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+}
+
+.input-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: transparent;
+  color: #111827;
+}
+
+.add-btn {
+  background: #6C63FF;
+  border: none;
+  color: white;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: #5a52e0;
+}
+
+.add-btn:disabled {
+  background: #c4c1f7;
+  cursor: not-allowed;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search select {
+  background: #6C63FF;
+  padding: 12px 14px;
+  color: white;
+  border-radius: 12px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.search select:hover {
+  background: #5a52e0;
+}
+
+.theme-btn {
+  background: #6C63FF;
+  padding: 12px 13px;
+  color: white;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.theme-btn:hover {
+  background: #5a52e0;
+  transform: rotate(18deg);
+}
+
+/* ===== TASK LIST ===== */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 0;
+  font-size: 1.1rem;
+  color: #9ca3af;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s, border-color 0.2s, opacity 0.2s;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.list:hover {
+  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.1);
+  border-color: #c4bfff;
+}
+
+.list.done {
+  opacity: 0.6;
+}
+
+.list.done .task-title {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Checkbox */
+.checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 7px;
+  border: 2px solid #6C63FF;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: white;
+  transition: background 0.2s, transform 0.15s;
+  padding: 0;
+}
+
+.list.done .checkbox {
+  background: #6C63FF;
+}
+
+.checkbox:hover {
+  background: rgba(108, 99, 255, 0.15);
+  transform: scale(1.1);
+}
+
+.task-title {
+  flex: 1;
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: #1f2937;
+  transition: color 0.2s;
+  word-break: break-word;
+}
+
+/* Action icons */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.list:hover .icons {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.izmenit,
+.udalit {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.izmenit {
+  color: #6C63FF;
+}
+
+.izmenit:hover {
+  background: rgba(108, 99, 255, 0.12);
+}
+
+.udalit {
+  color: #ef4444;
+}
+
+.udalit:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ===== CLEAR BUTTON ===== */
+.clear-btn {
+  margin-top: 20px;
+  align-self: center;
+  background: none;
+  border: 1.5px solid #e5e7eb;
+  color: #9ca3af;
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* ===== MODAL ===== */
+.common {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.common.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: white;
+  width: 480px;
+  max-width: 95vw;
+  border-radius: 20px;
+  border: 2px solid #e5e7eb;
+  padding: 36px 36px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.common.active .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.modal input {
+  width: 100%;
+  border: 2px solid #6C63FF;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.97rem;
+  font-family: inherit;
+  outline: none;
+  color: #111827;
+  transition: box-shadow 0.2s;
+}
+
+.modal input:focus {
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+}
+
+.btns {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 2px solid #e5e7eb;
+  color: #6b7280;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-cancel:hover {
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.btn-apply {
+  background: #6C63FF;
+  border: 2px solid #6C63FF;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.btn-apply:hover {
+  background: #5a52e0;
+  border-color: #5a52e0;
+}
+
+/* ===== DARK MODE ===== */
+main.active {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+main.active .input-wrap {
+  background: #1f2937;
+  border-color: #6C63FF;
+}
+
+main.active .input-wrap input {
+  color: #f9fafb;
+}
+
+main.active .list {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+main.active .task-title {
+  color: #f3f4f6;
+}
+
+main.active .list.done .task-title {
+  color: #6b7280;
+}
+
+main.active .modal {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+main.active .modal h2 {
+  color: #f9fafb;
+}
+
+main.active .modal input {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #6C63FF;
+}
+
+main.active .btn-cancel {
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+main.active .btn-cancel:hover {
+  border-color: #6b7280;
+  color: #d1d5db;
+}
+
+main.active .clear-btn {
+  border-color: #374151;
+  color: #6b7280;
+}
+
+main.active .clear-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
